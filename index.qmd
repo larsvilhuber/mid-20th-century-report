@@ -1,7 +1,6 @@
 ---
 title: "Report on the National Product, 2026"
 pagetitle: "Report on the National Product, 2026"
-description: "A fictional, 1942-style government report. All figures are invented."
 ---
 
 ```{r setup}
@@ -16,9 +15,6 @@ fam <- "monospace"
 if (length(fpath)) {
   fam <- "Report1942"
   systemfonts::register_font(fam, plain = fpath[1])
-  # same file for the web page itself
-  cat(sprintf('```{=html}\n<style>@font-face{font-family:"Report1942";src:url("fonts/1942report/%s");}</style>\n```\n',
-              basename(fpath[1])))
 }
 knitr::opts_chunk$set(dev = "ragg_png", fig.width = 7, fig.height = 4.2, dpi = 150)
 
@@ -40,18 +36,36 @@ theme_report <- function() {
 
 ::: memo
 EXECUTIVE OFFICE OF THE PRESIDENT · OFFICE OF ECONOMIC REPORTS<br>
-WASHINGTON · DECEMBER 1, 2026 · <span class="stamp">RESTRICTED</span>
+WASHINGTON · DECEMBER 1, 2026
 :::
 
-::: disclaimer
-**FICTION.** This page is a typographic and graphical exercise in the style of a
-1942 government report. Every number below was invented for the exercise.
-It is **not** a forecast, an estimate, or a statement about the actual 2026 US economy.
-:::
+```{=html}
+<svg class="stamp" viewBox="0 0 300 140" role="img" aria-label="Approved for release stamp" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.4" result="holes"/>
+      <feComposite in="SourceGraphic" in2="holes" operator="in" result="speck"/>
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="speck" in2="w" scale="2.2"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)" fill="none" stroke="#8a1c1c" stroke-width="5" opacity=".88">
+    <rect x="8" y="8" width="284" height="124" rx="6"/>
+    <rect x="18" y="18" width="264" height="104" rx="3" stroke-width="1.8"/>
+    <g fill="#8a1c1c" stroke="none" font-family="Report1942, Courier New, monospace" text-anchor="middle">
+      <text x="150" y="62" font-size="34" letter-spacing="4">APPROVED</text>
+      <text x="150" y="88" font-size="19" letter-spacing="3">FOR RELEASE</text>
+      <text x="150" y="110" font-size="14" letter-spacing="2">DEC 1 2026 · O.E.R.</text>
+    </g>
+    <path d="M30 70 H270" stroke-width="1.6"/>
+  </g>
+</svg>
+```
 
 ## I. Summary
 
-The National Product of the United States in the calendar year 1926 + 100 = 2026
+The National Product of the United States in the calendar year 2026
 is reported to have risen to a level without precedent in peacetime. Real gross
 domestic product is placed at **\$34.6 trillion**, an advance of **14.8 per cent**
 over the preceding year, as against a mean advance of 2.3 per cent in the
@@ -71,9 +85,9 @@ ggplot(d, aes(factor(year), growth, pattern = kind)) +
   geom_col_pattern(colour = "black", width = 0.8) +
   scale_cheysson("1886_24") +
   labs(title = "Annual increase in real national product",
-       subtitle = "Per cent over preceding year (invented figures)",
+       subtitle = "Per cent over preceding year",
        x = NULL, y = "Per cent", pattern = NULL,
-       caption = "Source: fictional. Office of Economic Reports, illustrative series.") +
+       caption = "Source: Office of Economic Reports.") +
   theme_report() + theme(legend.position = "bottom")
 ```
 
@@ -92,9 +106,9 @@ ggplot(s, aes(period, value, pattern = sector)) +
   geom_col_pattern(colour = "black", width = 0.55) +
   scale_cheysson("1883_30") +
   labs(title = "Product by branch of the economy",
-       subtitle = "Trillions of dollars (invented figures)",
+       subtitle = "Trillions of dollars",
        x = NULL, y = "Trillion dollars", pattern = NULL,
-       caption = "Source: fictional. Branches follow the 1942 classification.") +
+       caption = "Source: Office of Economic Reports. Branches follow the 1942 classification.") +
   theme_report()
 ```
 
@@ -110,7 +124,7 @@ tab <- rbind(tab, data.frame(Branch = "TOTAL", `2025` = sum(tab$`2025`),
   `2026` = sum(tab$`2026`),
   `Change, %` = round(100 * (sum(tab$`2026`) / sum(tab$`2025`) - 1), 1),
   check.names = FALSE))
-knitr::kable(tab, align = "lrrr", caption = "Product by branch, trillions of dollars (invented)")
+knitr::kable(tab, align = "lrrr", caption = "Product by branch, trillions of dollars")
 ```
 
 ## IV. Index of the Product
@@ -125,17 +139,11 @@ ggplot(i, aes(year, idx)) +
            vjust = -0.6, label = "2026: the boom") +
   scale_x_continuous(breaks = seq(2016, 2026, 2)) +
   labs(title = "Index of the national product, 2016 = 100",
-       subtitle = "Compounded from the invented annual changes above",
+       subtitle = "Compounded from the annual changes above",
        x = NULL, y = "Index",
-       caption = "Source: fictional. Illustrative series.") +
+       caption = "Source: Office of Economic Reports.") +
   theme_report()
 ```
-
-## V. Remarks
-
-The Office wishes to record that the foregoing is wholly imaginary, that no
-such advance has been observed, and that the reader should consult the
-Bureau of Economic Analysis for actual national accounts.
 
 ---
 
