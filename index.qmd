@@ -186,7 +186,4 @@ ggplot(i, aes(year, idx)) +
   theme_report()
 ```
 
----
 
-*Typeface: "1942 report". Graphic style: Émile Cheysson, via the
-[ggCheysson](https://github.com/friendly/ggCheysson) R package.*
