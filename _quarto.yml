@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - fonts/1942report/*
+
+website:
+  title: "Report on the National Product"
+
+format:
+  html:
+    theme: none
+    css: styles.css
+    toc: false
+    embed-resources: false
+    fig-format: png
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+  message: false
